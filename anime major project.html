@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anime & TV Tracker</title>
+  <style>
+    :root {
+      --bg-light: white;
+      --text-light: black;
+      --bg-dark: black;
+      --text-dark: white;
+      --primary: blue;
+      --hover: blue;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+  font-family: 'Segoe UI', sans-serif;
+   background-image: url('https://wallpaperaccess.com/full/1093228.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: var(--text-light);
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+body.dark-mode {
+  background-image: url('https://images8.alphacoders.com/115/1152292.jpg');
+  color: var(--text-dark);
+}
+
+
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    header img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn,
+    .filter-btn,
+    #toggle-filter {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      color: white;
+    }
+
+    .tab-btn {
+      background-color: darkorange;
+    }
+
+    .tab-btn.active {
+      background-color: orangered;
+    }
+
+    .filter-btn {
+      background-color: var(--primary);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--hover);
+    }
+
+    #toggle-filter {
+      background-color: teal;
+    }
+
+    #filter-panel {
+      display: none;
+      max-width: 800px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 15px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      transition: all 0.4s ease;
+    }
+
+    body.dark-mode #filter-panel {
+      background: rgba(30, 30, 30, 0.9);
+    }
+
+    .filter-group {
+      margin-bottom: 15px;
+    }
+
+    .filter-group button {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .grid-wrapper {
+  background: rgba(35, 30, 30, 0.7);
+  color: black;
+  padding: 40px 20px;
+  border-radius: 16px;
+  margin-top: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  text-shadow: 1px 1px 2px black;
+  border :4px solid rgb(6, 12, 10);
+}
+
+.welcome-box {
+  background: rgba(0, 0, 0, 0.7);
+  padding: 25px;
+  border-radius: 12px;
+  margin-top: 20px;
+  color: white;
+  text-align: center;
+  text-shadow: 1px 1px 2px black;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.welcome-box h1 {
+  font-size: 28px;
+  margin-bottom: 10px;
+  color:lightblue ;
+}
+
+.welcome-box p {
+  font-size: 16px;
+  margin: 0;
+}
+.anime-news-section {
+  max-width: 1000px;
+  margin: 40px auto 20px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border-radius: 16px;
+  padding: 20px 25px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+  text-shadow: 1px 1px 2px black;
+}
+
+.anime-news-section h2 {
+  font-size: 22px;
+  color: lightblue;
+  margin-bottom: 15px;
+}
+
+.anime-news-content {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 10px;
+  scrollbar-width: thin;
+}
+
+.news-item {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+
+.news-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 2px solid darkgray;
+}
+
+.news-item p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+  text-align: justify;
+  flex: 1;
+}
+.anime-news-card {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.anime-news-card img {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+#discussions-content {
+  border-top: 1px solid gray;
+  padding-top: 15px;
+}
+.featured-articles-section {
+  max-width: 1000px;
+  margin: 40px auto;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  border-radius: 16px;
+  padding: 20px 25px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+  text-shadow: 1px 1px 2px black;
+}
+
+.featured-articles-section h2 {
+  font-size: 22px;
+  color: yellow;
+  margin-bottom: 20px;
+}
+
+.featured-articles-content {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 10px;
+  scrollbar-width: thin;
+}
+
+.article-item {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+  border-bottom: 1px solid darkslategray;
+  padding-bottom: 15px;
+}
+
+.article-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 2px solid gray;
+}
+
+.article-text {
+  flex: 1;
+}
+
+.article-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: lightblue;
+  margin-bottom: 6px;
+}
+
+.article-summary {
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 5px;
+}
+
+.article-meta {
+  font-size: 13px;
+  color: gray;
+}
+.anime-articles-section {
+  background: rgba(30, 30, 30, 0.9);
+  color: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 40px auto;
+  max-width: 1000px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.anime-articles-section h2 {
+  color: yellow;
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.article-item {
+  display: flex;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+
+.article-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.article-title {
+  font-size: 16px;
+  color: white;
+  margin-bottom: 5px;
+}
+
+.article-summary {
+  font-size: 14px;
+  margin-bottom: 5px;
+  color:cerebral grey;
+}
+.recommendations-section {
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 20px;
+  border-radius: 16px;
+  margin-top: 30px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.4);
+}
+
+.recommendation-item {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+
+.recommendation-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 2px solid gray;
+}
+
+.recommendation-text p {
+  margin: 4px 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.recommendation-meta {
+  font-size: 12px;
+  color: gray;
+}
+  .nav-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.nav-btn {
+  padding: 6px 12px;
+  background: gray;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.nav-btn:hover {
+  background: gray;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1001;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+  background-color: white;
+  color: black;
+  margin: 10% auto;
+  padding: 20px;
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+  position: relative;
+}
+
+.modal-content input {
+  display: block;
+  width: 90%;
+  margin: 10px auto;
+  padding: 8px;
+}
+
+.modal-content button {
+  padding: 8px 16px;
+  background: lightskyblue;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.close {
+  position: absolute;
+  top: 5px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+}
+#mood-selector {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 10px 20px;
+      text-align: center;
+      color: white;
+      border-radius: 12px;
+      margin: 20px auto 0;
+      max-width: 600px;
+    }
+
+    #mood-selector button {
+      margin: 5px;
+      padding: 6px 12px;
+      background: gray;
+      border: none;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .card {
+      background-color: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px auto;
+      max-width: 600px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+    #notification {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: black;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  display: none;
+  z-index: 9999;
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+#notification.show {
+  display: block;
+  opacity: 1;
+}
+#assistant-box {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 160px;
+  text-align: center;
+  z-index: 9999;
+}
+
+#anime-assistant {
+  width: 100px;
+  height: auto;
+  border-radius: 50%;
+  animation: float 2s ease-in-out infinite;
+}
+
+
+
+#assistant-message {
+  background: white;
+  color: gray;
+  padding: 8px;
+  border-radius: 10px;
+  margin-top: 8px;
+  font-size: 14px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes float {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(-5px); }
+  100% { transform: translateY(0); }
+}
+#anime-timeline {
+  padding: 40px 20px;
+  background: rgba(0, 0, 0, 0.7);  /* Same as footer */
+  color: white;
+  margin-top: 30px;
+  border: 5px solid black;
+  border-radius: 3px;
+  box-shadow: black;
+}
+
+#anime-timeline h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 28px;
+  color: white;
+}
+
+.timeline-container {
+  display: flex;
+  overflow-x: auto;
+  gap: 20px;
+  padding: 20px;
+  scroll-behavior: smooth;
+}
+
+.timeline-item {
+  flex: 0 0 auto;
+  width: 200px;
+  background: black; 
+  border: 1px solid gray;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  transition: transform 0.3s ease;
+  color: white;
+}
+
+.timeline-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.timeline-item:hover {
+  transform: scale(1.05);
+}
+
+.timeline-year {
+  font-weight: bold;
+  color: orange; 
+  margin-bottom: 10px;
+}
+
+.trivia {
+  font-size: 13px;
+  color: white;
+  margin-top: 8px;
+}
+#clubs-section input {
+  padding: 8px;
+  margin-right: 8px;
+  border: none;
+  border-radius: 4px;
+}
+
+#clubs-section button {
+  padding: 6px 12px;
+  background-color:lightskyblue;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  margin-top: 6px;
+  cursor: pointer;
+}
+
+#clubs-section button:hover {
+  background-color: lightblue;
+}
+
+#popular-clubs li,
+#your-clubs li {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+#popular-clubs button {
+  margin-left: 10px;
+  font-size: 12px;
+}
+ #admin-panel .card {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid gray;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    color: white;
+  }
+
+  #admin-panel ul {
+    list-style: none;
+    padding-left: 0;
+    font-size: 14px;
+  }
+
+  #admin-panel li {
+    margin: 8px 0;
+  }
+
+  #admin-panel button {
+    background: red;
+    border: none;
+    color: white;
+    margin-left: 8px;
+    padding: 3px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+
+
+
+   .user-doc-wrapper {
+  margin: 40px auto;
+  max-width: 1000px;
+  padding: 25px 30px;
+  background: rgba(0, 0, 0, 0.7); 
+  border-radius: 16px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+  color: white;
+  text-shadow: 1px 1px 2px black;
+}
+.user-doc-wrapper h2 {
+  font-size: 20px;
+  margin-bottom: 15px;
+  color: lightblue;
+}
+
+.user-doc-wrapper ul {
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+
+.toggle-doc {
+  font-weight: bold;
+  font-size: 18px;
+  cursor: pointer;
+  margin-bottom: 12px;
+  color: lightblue;
+}
+
+#doc-content {
+  display: none;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+#doc-content ul {
+  padding-left: 20px;
+}
+
+    
+
+    #home-section, #about-section, #faq-section {
+      max-width: 1000px;
+      margin: 20px auto;
+    }
+
+    
+#tracker-container {
+  background-image: url('https://images8.alphacoders.com/115/1152292.jpg'); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  padding: 40px 20px;
+  border-radius: 16px;
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+body.dark-mode #tracker-container {
+  background-image: url('https://images2.alphacoders.com/132/1328052.jpeg');
+}
+
+.card {
+  background: rgba(0, 0, 0, 0.7);  
+  color: white;
+  border-radius: 10px;
+  padding: 15px;
+  border: 4px rgb(177, 34, 86);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  text-shadow: 1px 1px 2px black;
+}
+
+.card button,
+.card .status,
+.card .star {
+  background-color: gray;
+  color: white;
+}
+
+.card .status {
+  font-size: 13px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+.card .watch-now {
+  background-color: lightblue;
+}
+
+.card .watch-now:hover {
+  background-color: lightskyblue;
+}
+
+.card textarea {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: white;
+  border: 1px solid gray;
+}
+
+.star.selected {
+  color: gold;
+}
+
+.notification {
+  background: green;
+  color: white;
+}
+
+
+    textarea {
+      width: 100%;
+      border-radius: 6px;
+      margin-top: 5px;
+    }
+
+    .notification {
+      margin-top: 8px;
+      background: white;
+      color: green;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    .faq-question {
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .faq-answer {
+      display: none;
+      margin-left: 10px;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      color: white;
+      text-shadow: 1px 1px 2px black;
+    }
+  </style>
+</head>
+<body>
+  <header>
+  <div id="anime-carousel" style="position: relative; overflow: hidden; max-height: 220px; border-radius: 12px; margin-bottom: 20px;">
+    <img class="carousel-img" src="https://upload.wikimedia.org/wikipedia/commons/f/f3/Attack_on_Titan_S3.jpg" alt="Banner 1"
+         style="width: 100%; height: auto; object-fit: cover; position: absolute; transition: opacity 1s ease; opacity: 1;" />
+    <img class="carousel-img" src="https://upload.wikimedia.org/wikipedia/en/9/99/NarutoCoverTankobon1.jpg" alt="Banner 2"
+         style="width: 100%; height: auto; object-fit: cover; position: absolute; transition: opacity 1s ease; opacity: 0;" />
+    <img class="carousel-img" src="https://upload.wikimedia.org/wikipedia/en/3/3f/OnePiece62Cover.png" alt="Banner 3"
+         style="width: 100%; height: auto; object-fit: cover; position: absolute; transition: opacity 1s ease; opacity: 0;" />
+  </div>
+
+  <!-- Welcome Text -->
+  <div class="welcome-box">
+    <h1>🎉 Welcome to Anime & TV Tracker</h1>
+    <p>Dive into your watchlist, rate shows, and enjoy anime like never before!</p>
+  </div>
+  <body>
+
+</header>
+  <nav>
+    <button class="tab-btn active" data-tab="home-section">Home</button>
+    <button class="tab-btn" data-tab="about-section">About</button>
+    <button class="tab-btn" data-tab="faq-section">FAQ</button>
+    <button class="filter-btn" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="watching">Watching</button>
+    <button class="filter-btn" data-filter="completed">Completed</button>
+    <button class="filter-btn" data-filter="on-hold">On Hold</button>
+    <button class="filter-btn" data-filter="dropped">Dropped</button>
+    <button class="filter-btn" data-filter="plan-to-watch">Plan to Watch</button>
+    <button id="toggle-filter">Filter Options</button>
+    <div class="nav-actions">
+  <button onclick="toggleLoginModal()" class="nav-btn">Login</button>
+  <button onclick="toggleSignupModal()" class="nav-btn">Sign Up</button>
+  <button onclick="showNotifications()" class="nav-btn">🔔</button>
+</div>
+  </nav>
+  <!-- 🌈 Mood Selector -->
+<div id="mood-selector">
+  <p>Choose your mood:</p>
+  <button onclick="setMood('happy')">😊 Happy</button>
+  <button onclick="setMood('sad')">😢 Sad</button>
+  <button onclick="setMood('excited')">🔥 Excited</button>
+  <button onclick="setMood('romantic')">💖 Romantic</button>
+</div>
+ <!-- 🌟 Mood Recommendations -->
+  <div id="mood-recommendations" class="card" style="display: none;">
+    <h3>🎯 Mood-Based Recommendations</h3>
+    <ul id="recommendation-list"></ul>
+  </div>
+<!-- 🔔 Mood Notification -->
+<div id="notification"></div>
+<!-- 🎁 Surprise Me Button (Put below mood selector or in navbar actions) -->
+<div id="surprise-wrapper" style="margin: 15px 0; text-align: center;">
+  <button id="surpriseBtn" onclick="getDailySurprise()" class="nav-btn">🎁 Surprise Me</button>
+</div>
+
+<!-- 📌 Hidden Try This Today Section -->
+<section id="surprise-box" style="display: none; padding: 20px;">
+  <div class="card" style="background: #fff3cd; border-left: 5px solid #ffc107;">
+    <h2>📌 Try This Today</h2>
+    <p id="surprise-anime">Here's something fresh for you!</p>
+  </div>
+</section>
+
+
+  <!-- HOME SECTION -->
+  <section id="home-section">
+    <div class="card">
+      <h2>Welcome to Anime & TV Tracker 🎬</h2>
+      <p>Track your favorite anime and TV series all in one place. Rate episodes, manage your watchlist, and get streaming links instantly. Enjoy a personalized experience with reminders, analytics, and a spoiler-safe community.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about-section" style="display: none;">
+    <div class="card">
+      <h2>About This App 📺</h2>
+      <p>This platform was built for anime & TV show lovers who want to stay organized and connected. Whether you're binging classics like <em>Attack on Titan</em> or following ongoing series like <em>One Piece</em>, our app helps you track progress, set reminders, and share watchlists with friends. Theme toggle, ratings, comments, and more are available!</p>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section id="faq-section" style="display: none;">
+    <div class="card">
+      <h2>FAQ ❓</h2>
+      <div>
+        <p class="faq-question">How do I switch themes?</p>
+        <p class="faq-answer">Go to Filter Options and click "Switch Theme" to toggle between Light and Dark modes.</p>
+
+        <p class="faq-question">How do I add a comment to a show?</p>
+        <p class="faq-answer">Type your comment in the show's comment box and click "Post".</p>
+
+        <p class="faq-question">How do I get episode reminders?</p>
+        <p class="faq-answer">Click "Remind Me" on the show's card to set an alert. (Coming soon!)</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="filter-panel">
+    <div class="filter-group">
+      <label>Theme:</label>
+      <button id="toggle-theme">Switch Theme</button>
+    </div>
+
+    <div class="filter-group">
+      <button class="share-btn">Share Watchlist</button>
+    </div>
+
+    <div class="filter-group">
+      <strong>Analytics:</strong>
+      <p id="analytics-summary"></p>
+    </div>
+    </div>
+  </div>
+  <section id="anime-timeline">
+  <h2>📅 Anime Legends Timeline</h2>
+  <div class="timeline-container">
+  </div>
+</section>
+  <main>
+     <div class="grid-wrapper">
+    <h2 style="text-align: center; color: lightblue; font-size: 32px; margin-top: 30px; font-style: italic; font-style: var(--hover); text-decoration-line: underline  ;">
+  📺 Anime Shows & TV
+</h2>
+
+     
+  <section id="tracker-container"></section>
+</div>
+<div class="anime-news-section">
+  <h2>📰 Anime News & Updates</h2>
+  <div class="anime-news-content" id="news-content">
+    <!-- JS will insert news here -->
+  </div>
+
+  <h2 style="margin-top: 25px;">💬 Recent Anime Discussions</h2>
+  <div class="anime-news-content" id="discussions-content">
+  </div>
+  <div class="featured-articles-section">
+  <h2>📝 Featured Articles</h2>
+  <div id="featured-articles-box"></div>
+</div>
+<div class="recommendations-section">
+  <h2>🔥 Latest Anime Recommendations</h2>
+  <div id="recommendations-box">
+</div>
+
+</div>
+
+ 
+    <div class="user-doc-wrapper">
+  <h2>📘 User Documentation & Help</h2>
+  <ul>
+    <li><b>Theme:</b> Switch light/dark mode</li>
+    <li><b>Filter Shows:</b> Use top buttons</li>
+    <li><b>Add Comment:</b> Type + Post</li>
+    <li><b>Reminders:</b> Set alerts per show</li>
+    <li><b>Watch Now:</b> Direct to streaming</li>
+    <li><b>Rate Shows:</b> Click ★ stars</li>
+    <li><b>Spoiler:</b> Click “Read” to reveal</li>
+    <li><b>Share:</b> Share your watchlist</li>
+  </ul>
+</div>
+  </div>
+   <!-- 🔘 Clubs & Discussion Toggle Button -->
+<div style="margin-top: 40px; text-align: center;">
+  <button id="clubs-toggle-btn" style="background-color: lightblue; color: white; border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer;">Clubs & Discussions</button>
+</div>
+<div class="card" style="margin-top: 20px; background: rgba(0, 0, 0, 0.7); color: #f0f0f0;">
+  <h2>👥 Create or Join a Club</h2>
+
+  <h3>Create a New Club</h3>
+  <input type="text" id="new-club-name" placeholder="Enter club name" />
+  <button onclick="createClub()">Create Club</button>
+
+  <h3 style="margin-top: 20px;">Popular Clubs</h3>
+  <ul id="popular-clubs">
+    <li>🔥 Attack on Titan Fans <button onclick="joinClub('Attack on Titan Fans')">Join</button></li>
+    <li>💥 Jujutsu Kaisen Community <button onclick="joinClub('Jujutsu Kaisen Community')">Join</button></li>
+    <li>🎨 Demon Slayer Art Club <button onclick="joinClub('Demon Slayer Art Club')">Join</button></li>
+  </ul>
+
+  <h3 style="margin-top: 20px;">Your Clubs</h3>
+  <ul id="your-clubs"></ul>
+</div>
+<!-- 🔘 Admin Panel Button -->
+<button id="admin-toggle-btn"
+  style="position: fixed; top: 20px; right: 20px; z-index: 9999; background-color: #2196f3; color: white; border: none; padding: 10px 15px; border-radius: 8px; cursor: pointer;">
+  Admin Panel
+</button>
+
+
+
+<!-- 🔘 Admin Panel Button -->
+<div id="admin-panel" style="position: fixed; top: 0; right: -400px; width: 350px; height: 100%; background-color: rgba(0,0,0,0.85); color: white; box-shadow: -2px 0 8px rgba(0,0,0,0.5); padding: 20px; transition: right 0.4s ease; z-index: 9998; overflow-y: auto;">
+  <h2 style="margin-top: 0;">🔧 Admin Panel</h2>
+
+  <div class="card">
+    <h3>👥 Manage Users</h3>
+    <ul id="admin-users-list"></ul>
+  </div>
+
+  <div class="card">
+    <h3>💬 Manage Comments</h3>
+    <ul id="admin-comments-list"></ul>
+  </div>
+
+  <div class="card">
+    <h3>📊 Club Stats</h3>
+    <ul id="admin-clubs-list">
+      <li>Total Clubs: <span id="total-clubs">0</span></li>
+      <li>Joined Users: <span id="total-members">0</span></li>
+    </ul>
+  </div>
+</div>
+
+</div>
+
+  </main>
+
+  <footer style="margin-top: 40px; background: rgba(0,0,0,0.7); color: white; padding: 30px 20px; font-size: 14px;">
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 30px; max-width: 1200px; margin: auto;">
+    <div>
+      <h3>Top Anime</h3>
+      <ul style="list-style: none; padding-left: 0;">
+        <li>1. Sousou no Frieren</li>
+        <li>2. Fullmetal Alchemist: Brotherhood</li>
+        <li>3. Steins;Gate</li>
+        <li>4. Shingeki no Kyojin Season 3 Part 2</li>
+        <li>5. Gintama: The Final</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Top Airing Anime</h3>
+      <ul style="list-style: none; padding-left: 0;">
+        <li>1. Takopii no Genzai</li>
+        <li>2. Kaoru Hana wa Rin to Saku</li>
+        <li>3. Kimetsu no Yaiba: Mugen Train</li>
+        <li>4. One Piece</li>
+        <li>5. Grand Blue Season 2</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Most Popular Characters</h3>
+      <ul style="list-style: none; padding-left: 0;">
+        <li>1. Lamperouge, Lelouch</li>
+        <li>2. Monkey D. Luffy</li>
+        <li>3. Levi Ackerman</li>
+        <li>4. Lawliet, L</li>
+        <li>5. Roronoa Zoro</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr style="margin: 30px 0; border-color:gray;" />
+
+  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; max-width: 1200px; margin: auto;">
+    <div>
+      <strong>Anime & TV Tracker</strong> ©2025 All Rights Reserved.<br/>
+    </div>
+    <div>
+      <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Google Play" style="height: 20px;"></a>
+    </div>
+  </div>
+</footer>
+<!-- Login Modal -->
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="toggleLoginModal()">&times;</span>
+    <h2>Login</h2>
+    <input type="text" id="login-username" placeholder="Username" />
+    <input type="password" id="login-password" placeholder="Password" />
+    <button onclick="handleLogin()">Submit</button>
+  </div>
+</div>
+
+<!-- Sign Up Modal -->
+<div id="signupModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="toggleSignupModal()">&times;</span>
+    <h2>Sign Up</h2>
+    <input type="text" id="signup-username" placeholder="Username" />
+    <input type="email" id="signup-email" placeholder="Email" />
+    <input type="password" id="signup-password" placeholder="Password" />
+    <button onclick="handleSignup()">Register</button>
+  </div>
+</div>
+<div id="assistant-box">
+  <img id="anime-assistant" src="image.jpg" alt="Assistant">
+  <div id="assistant-message">👋 Hello, senpai!</div>
+</div>
+
+ <script>
+   const shows = [
+  {
+    title: "Attack on Titan",
+    thumbnail: "https://cdn.myanimelist.net/images/anime/10/47347.jpg",
+    episodesWatched: 12,
+    totalEpisodes: 25,
+    status: "watching",
+    spoiler: "Eren transforms into a Titan.",
+    streamLink: "https://www.crunchyroll.com/attack-on-titan"
+  },
+  {
+    title: "Breaking Bad",
+    thumbnail: "https://static.tvmaze.com/uploads/images/medium_portrait/0/2400.jpg",
+    episodesWatched: 62,
+    totalEpisodes: 62,
+    status: "completed",
+    spoiler: "Walter dies in the end.",
+    streamLink: "https://www.netflix.com/title/70143836"
+  },
+  {
+    title: "One Piece",
+    thumbnail: "https://cdn.myanimelist.net/images/anime/6/73245.jpg",
+    episodesWatched: 200,
+    totalEpisodes: 1100,
+    status: "on-hold",
+    spoiler: "Ace's fate in Marineford.",
+    streamLink: "https://www.crunchyroll.com/one-piece"
+  },
+  {
+    title: "Death Note",
+    thumbnail: "https://cdn.myanimelist.net/images/anime/9/9453.jpg",
+    episodesWatched: 5,
+    totalEpisodes: 37,
+    status: "plan-to-watch",
+    spoiler: "Light gets a deadly notebook.",
+    streamLink: "https://www.netflix.com/title/70204970"
+  },
+  {
+    title: "Friends",
+    thumbnail: "https://static.tvmaze.com/uploads/images/medium_portrait/41/104550.jpg",
+    episodesWatched: 100,
+    totalEpisodes: 236,
+    status: "dropped",
+    spoiler: "Ross says Rachel at the altar.",
+    streamLink: "https://www.netflix.com/title/70153404"
+  },
+  {
+    title: "Demon Slayer",
+    thumbnail: "https://cdn.myanimelist.net/images/anime/1286/99889.jpg",
+    episodesWatched: 26,
+    totalEpisodes: 26,
+    status: "completed",
+    spoiler: "Tanjiro awakens new technique.",
+    streamLink: "https://www.netflix.com/title/81091393"
+  },
+  {
+    title: "Jujutsu Kaisen",
+    thumbnail: "https://cdn.myanimelist.net/images/anime/1171/109222.jpg",
+    episodesWatched: 24,
+    totalEpisodes: 48,
+    status: "watching",
+    spoiler: "Gojo's powers shake the world.",
+    streamLink: "https://www.crunchyroll.com/jujutsu-kaisen"
+  },
+  {
+    title: "Naruto",
+    thumbnail: "https://cdn.myanimelist.net/images/anime/13/17405.jpg",
+    episodesWatched: 100,
+    totalEpisodes: 220,
+    status: "on-hold",
+    spoiler: "Naruto learns Rasengan.",
+    streamLink: "https://www.netflix.com/title/70205012"
+  },
+  {
+    title: "The Office",
+    thumbnail: "https://static.tvmaze.com/uploads/images/medium_portrait/85/213184.jpg",
+    episodesWatched: 50,
+    totalEpisodes: 201,
+    status: "plan-to-watch",
+    spoiler: "Michael Scott leaves Dunder Mifflin.",
+    streamLink: "https://www.netflix.com/title/70136120"
+  },
+  {
+    title: "Spy x Family",
+    thumbnail: "https://cdn.myanimelist.net/images/anime/1441/122795.jpg",
+    episodesWatched: 12,
+    totalEpisodes: 25,
+    status: "watching",
+    spoiler: "Anya discovers Loid's secret.",
+    streamLink: "https://www.crunchyroll.com/spy-x-family"
+  },
+
+
+  {
+    title: "Chainsaw Man",
+    thumbnail: "https://cdn.myanimelist.net/images/anime/1806/126216.jpg",
+    episodesWatched: 12,
+    totalEpisodes: 12,
+    status: "completed",
+    spoiler: "Denji battles with the Gun Devil.",
+    streamLink: "https://www.crunchyroll.com/chainsaw-man"
+  }
+];
+const animeDiscussions = [
+  {
+    title: "Is Eren truly a villain or misunderstood?",
+    author: "AOT_Fan98",
+    replies: 1,
+    relatedTo: "Attack on Titan",
+    repliesText: `Some people believe Eren became the villain the world needed, while others think he had no choice. There's deep symbolism in his actions and sacrifice.`
+  },
+  {
+    title: "Do you think Boruto will ever surpass Naruto?",
+    author: "LeafVillagePro",
+    replies: 1,
+    relatedTo: "Naruto",
+    repliesText: `Boruto shows promise, but the legacy of Naruto is massive. The new manga arc shows Boruto is finally standing on his own.`
+  },
+  {
+    title: "Is Luffy's Gear 5 too overpowered?",
+    author: "StrawHatPirate",
+    replies: 1,
+    relatedTo: "One Piece",
+    repliesText: `Gear 5 is crazy strong but also very cartoonish. Fans are split—some love the fun, some miss the older tone.`
+  },
+  {
+    title: "Could Light have won without the Shinigami?",
+    author: "Justice4Kira",
+    replies: 1,
+    relatedTo: "Death Note",
+    repliesText: `Light was smart, but the Shinigami gave him the edge. Without Ryuk, it might have been impossible to cover his tracks for so long.`
+  },
+  {
+    title: "Is Muzan the weakest upper-level demon in Demon Slayer?",
+    author: "SlayerFan101",
+    replies: 1,
+    relatedTo: "Demon Slayer",
+    repliesText: `Some believe Muzan lacked true strategy compared to the Upper Moons. His fear of death dominated his choices, weakening his leadership.`
+  },
+  {
+    title: "Was Loid’s disguise in Spy x Family too unrealistic?",
+    author: "AnyaRules",
+    replies: 1,
+    relatedTo: "Spy x Family",
+    repliesText: `Fans are debating whether Loid’s impersonations are too flawless to be believable. But hey, it's part of the fun in the anime’s style!`
+  },
+  {
+    title: "Who was the most iconic character in Breaking Bad?",
+    author: "ChemTeacher23",
+    replies: 1,
+    relatedTo: "Breaking Bad",
+    repliesText: `While Walter White was the main star, many think Jesse Pinkman had the most character growth. Saul Goodman was also a breakout hit.`
+  },
+
+  {
+    title: "Does Chainsaw Man’s pacing hurt the anime?",
+    author: "Pochita4Life",
+    replies: 1,
+    relatedTo: "Chainsaw Man",
+    repliesText: `Some think the series jumped too fast between arcs. Others appreciate the non-stop action. The manga readers already know what's coming.`
+  },
+  {
+    title: "Is Michael Scott actually a genius or just lucky?",
+    author: "DunderMifflinFan",
+    replies: 1,
+    relatedTo: "The Office",
+    repliesText: `While he acts clueless, Michael’s charm somehow keeps things together. Was it all dumb luck, or did he know what he was doing?`
+  }
+];
+
+
+    const container = document.getElementById("tracker-container");
+   
+const discussionsContainer = document.getElementById("discussions-content");
+
+animeDiscussions.forEach(discussion => {
+  const matchedShow = shows.find(show => show.title === discussion.relatedTo);
+  const imageUrl = matchedShow ? matchedShow.thumbnail : "https://via.placeholder.com/60x60?text=No+Image";
+
+  const discussionDiv = document.createElement("div");
+  discussionDiv.className = "anime-news-card";
+  discussionDiv.innerHTML = `
+    <img src="${imageUrl}" alt="${discussion.relatedTo}">
+    <div>
+      <strong>${discussion.title}</strong><br>
+      <span>by ${discussion.author} (${discussion.replies} replies)</span>
+      <div class="discussion-reply" style="display:none; margin-top: 8px; color: #ccc;">${discussion.repliesText}</div>
+      <button class="toggle-reply" style="margin-top: 5px; font-size: 13px;">Show Replies</button>
+    </div>
+  `;
+  discussionsContainer.appendChild(discussionDiv);
+});
+
+// Toggle reply visibility
+document.querySelectorAll(".toggle-reply").forEach(btn => {
+  btn.onclick = () => {
+    const replyDiv = btn.previousElementSibling;
+    const isVisible = replyDiv.style.display === "block";
+    replyDiv.style.display = isVisible ? "none" : "block";
+    btn.textContent = isVisible ? "Show Replies" : "Hide Replies";
+  };
+});
+
+
+const featuredArticles = [
+  {
+    title: "One Piece",
+    headline: "How 'One Piece' Became a Global Phenomenon",
+    summary: "Dive into the legacy of One Piece, from manga to anime, and how its influence reshaped the shounen genre forever.",
+    author: "AnimeWorldNews",
+    views: "52,301"
+  },
+  {
+    title: "Death Note",
+    headline: "Exploring the Psychology Behind 'Death Note'",
+    summary: "A deep analysis of Light Yagami's descent into madness and the ethical questions posed by the Death Note.",
+    author: "OtakuInsights",
+    views: "31,880"
+  },
+  {
+    title: "Demon Slayer",
+    headline: "From Sketch to Screen: The Making of Demon Slayer",
+    summary: "Behind-the-scenes look at the visual artistry and storytelling that made Demon Slayer an instant classic.",
+    author: "AnimeScope",
+    views: "64,200"
+  },
+  {
+    title: "Naruto",
+    headline: "Naruto's Enduring Legacy: Why It Still Inspires Generations",
+    summary: "Even years after its finale, Naruto continues to spark inspiration and discussions among fans of all ages.",
+    author: "ShinobiWeekly",
+    views: "42,005"
+  },
+  {
+    title: "Attack on Titan",
+    headline: "The Secret Symbolism in 'Attack on Titan'",
+    summary: "Explore the deeper meanings and metaphors hidden within AOT’s bleak world and brutal conflicts.",
+    author: "TitanLoreTeam",
+    views: "57,900"
+  }
+];
+
+const articlesBox = document.getElementById("featured-articles-box");
+
+featuredArticles.forEach(article => {
+  const relatedShow = shows.find(s => s.title.includes(article.title));
+  const imgSrc = relatedShow ? relatedShow.thumbnail : "https://via.placeholder.com/60x60?text=No+Image";
+
+  const articleDiv = document.createElement("div");
+  articleDiv.className = "article-item";
+  articleDiv.innerHTML = `
+    <img src="${imgSrc}" alt="${article.title}" style="width:60px;height:60px;border-radius:6px;margin-right:10px;">
+    <div class="article-text">
+      <div class="article-title"><strong>${article.headline}</strong></div>
+      <div class="article-summary">${article.summary}</div>
+      <div class="article-meta" style="font-size:12px; color:#aaa;">by ${article.author} • ${article.views} views</div>
+    </div>
+  `;
+  articlesBox.appendChild(articleDiv);
+});
+const animeRecommendations = [
+  {
+    title: "Attack on Titan",
+    recommended: "Code Geass",
+    comment: "If you liked Eren's moral conflict, you'll love Lelouch's struggle for justice.",
+    author: "ShinzouFan",
+    time: "1 hour ago",
+    image: "https://cdn.myanimelist.net/images/anime/10/47347.jpg" 
+  },
+  {
+    title: "Death Note",
+    recommended: "Monster",
+    comment: "Psychological thrillers with genius protagonists and dark decisions.",
+    author: "L_Lawliet",
+    time: "2 hours ago",
+    image: "https://cdn.myanimelist.net/images/anime/9/9453.jpg" 
+  },
+  {
+    title: "Demon Slayer",
+    recommended: "Jujutsu Kaisen",
+    comment: "Both series blend intense action with strong emotional moments.",
+    author: "HashiraVibes",
+    time: "3 hours ago",
+    image: "https://cdn.myanimelist.net/images/anime/1286/99889.jpg" 
+  },
+  {
+    title: "Spy x Family",
+    recommended: "The Millionaire Detective",
+    comment: "Smart spy antics and lovable character dynamics.",
+    author: "AnyaLove",
+    time: "4 hours ago",
+    image: "https://cdn.myanimelist.net/images/anime/1441/122795.jpg" 
+  }
+];
+const recommendationsBox = document.getElementById("recommendations-box");
+
+animeRecommendations.forEach(rec => {
+  const imgSrc = rec.image || "https://via.placeholder.com/60x60?text=No+Image";
+
+  const recDiv = document.createElement("div");
+  recDiv.className = "recommendation-item";
+  recDiv.innerHTML = `
+    <img src="${imgSrc}" alt="${rec.title}">
+    <div class="recommendation-text">
+      <p><strong>If you liked ${rec.title}</strong> → <strong>${rec.recommended}</strong></p>
+      <p>${rec.comment}</p>
+      <div class="recommendation-meta">Anime rec by ${rec.author} – ${rec.time}</div>
+    </div>
+  `;
+  recommendationsBox.appendChild(recDiv);
+});
+
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+
+    function displayShows(filter) {
+      container.innerHTML = "";
+      const filtered = filter === "all" ? shows : shows.filter(s => s.status === filter);
+      filtered.forEach((show, idx) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h3>
+  <img src="${show.thumbnail}" 
+       alt="${show.title}" 
+       style="height: 40px; width: 40px; object-fit: cover; vertical-align: middle; margin-right: 10px; border-radius: 6px; background: #222;">
+  ${show.title}
+</h3>
+
+          <p>Episodes: ${show.episodesWatched} / ${show.totalEpisodes}</p>
+          <span class="status">${show.status}</span>
+          <p><strong>Spoiler:</strong> <span class="spoiler-text" style="display:none">${show.spoiler}</span> <button class="read-btn" data-id="${idx}">Read</button></p>
+          <button class="remind-btn">Remind Me</button>
+          <button class="watch-now" onclick="window.open('${show.streamLink}', '_blank')">Watch Now</button>
+          <div><strong>Rating:</strong> ${[1,2,3,4,5].map(n => `<span class="star" data-star="${n}">★</span>`).join("")}</div>
+          <div class="comment-section">
+            <textarea rows="2" placeholder="Add a comment..."></textarea>
+            <button class="add-comment">Post</button>
+            <div class="comment-list"></div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+      document.querySelectorAll(".share-btn").forEach(btn => {
+  btn.onclick = () => {
+    const watchlist = shows
+      .map(s => `${s.title} (${s.episodesWatched}/${s.totalEpisodes}) - ${s.status}`)
+      .join('\n');
+
+    navigator.clipboard.writeText(watchlist)
+      .then(() => {
+        // Create a custom notification element
+        const note = document.createElement("div");
+        note.className = "notification";
+        note.textContent = "✅ Watchlist copied to clipboard!";
+        
+        document.getElementById("filter-panel").appendChild(note);
+        
+        // Remove after 3 seconds
+        setTimeout(() => note.remove(), 3000);
+      })
+      .catch(err => {
+        const note = document.createElement("div");
+        note.className = "notification";
+        note.style.backgroundColor = "#f8d7da";
+        note.style.color = "#721c24";
+        note.style.border = "1px solid #f5c6cb";
+        note.textContent = "❌ Failed to copy watchlist!";
+        document.getElementById("filter-panel").appendChild(note);
+        setTimeout(() => note.remove(), 3000);
+        console.error(err);
+      });
+  };
+});
+
+
+      document.querySelectorAll(".read-btn").forEach(btn => {
+        btn.onclick = () => {
+          btn.previousElementSibling.style.display = "inline";
+          btn.style.display = "none";
+        };
+      });
+
+      document.querySelectorAll(".add-comment").forEach((btn, idx) => {
+        btn.onclick = () => {
+          const section = btn.closest(".comment-section");
+          const text = section.querySelector("textarea").value.trim();
+          if (text) {
+            const p = document.createElement("p");
+            p.textContent = text;
+            section.querySelector(".comment-list").appendChild(p);
+            section.querySelector("textarea").value = "";
+            const note = document.createElement("div");
+            note.className = "notification";
+            note.textContent = "Comment posted!";
+            section.appendChild(note);
+            setTimeout(() => note.remove(), 2500);
+          }
+        };
+      });
+
+      document.querySelectorAll(".star").forEach(star => {
+        star.onclick = () => {
+          const val = parseInt(star.dataset.star);
+          const stars = star.parentElement.querySelectorAll(".star");
+          stars.forEach(s => s.classList.toggle("selected", parseInt(s.dataset.star) <= val));
+        };
+      });
+
+      updateAnalytics();
+    }
+
+    function updateAnalytics() {
+      const total = shows.length;
+      const watched = shows.reduce((sum, s) => sum + s.episodesWatched, 0);
+      document.getElementById("analytics-summary").textContent = `Total Shows: ${total}, Episodes Watched: ${watched}`;
+    }
+
+    document.getElementById("toggle-filter").onclick = () => {
+      const panel = document.getElementById("filter-panel");
+      panel.style.display = panel.style.display === "none" ? "block" : "none";
+    };
+
+    document.getElementById("toggle-theme").onclick = () => {
+      document.body.classList.toggle("dark-mode");
+    };
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelector(".filter-btn.active")?.classList.remove("active");
+        btn.classList.add("active");
+        displayShows(btn.dataset.filter);
+      });
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelector(".tab-btn.active").classList.remove("active");
+        btn.classList.add("active");
+
+        const tabId = btn.dataset.tab
+        document.querySelectorAll("section[id$='section']").forEach(section => {
+          section.style.display = section.id === tabId ? "block" : "none";
+        });
+      });
+    });
+
+    document.querySelectorAll(".faq-question").forEach(q => {
+      q.addEventListener("click", () => {
+        const answer = q.nextElementSibling;
+        answer.style.display = answer.style.display === "none" ? "block" : "none";
+      });
+    });
+
+    function toggleDoc() {
+      const doc = document.getElementById("doc-content");
+      doc.style.display = doc.style.display === "none" ? "block" : "none";
+    }
+
+   
+    displayShows("all");
+  </script>
+ <script>
+  const images = document.querySelectorAll(".carousel-img");
+  let current = 0;
+
+  setInterval(() => {
+    images[current].style.opacity = 0;
+    current = (current + 1) % images.length;
+    images[current].style.opacity = 1;
+  }, 4000); 
+const animeNews = [
+  {
+    title: "Attack on Titan",
+    news: "Final season concluded with emotional depth and spectacular animation. Fans say goodbye to Eren in a powerful finale."
+  },
+  {
+    title: "One Piece",
+    news: "Gear 5 transformation episode shakes the anime world. Luffy reaches new heights of power and creativity!"
+  },
+  {
+    title: "Death Note",
+    news: "Celebrating 15 years of Death Note with new limited-edition manga reprints and a collector's Blu-ray set."
+  },
+  {
+    title: "Spy x Family",
+    news: "Season 2 ends on a heartwarming note. Anya’s adventures continue with the upcoming ‘Code White’ movie release!"
+  },
+  {
+    title: "Jujutsu Kaisen",
+    news: "Gojo’s battle shocks fans! MAPPA releases director's cut and teases Yuji’s final showdown with Sukuna."
+  },
+  {
+    title: "Demon Slayer",
+    news: "Hashira Training Arc begins! Tanjiro trains with the elite warriors while Muzan plans something dark in the shadows."
+  },
+  {
+    title: "Naruto",
+    news: "Boruto: Two Blue Vortex continues the legacy. Studio Pierrot announces new HD remaster of classic Naruto arcs."
+  },
+  {
+    title: "Breaking Bad",
+    news: "New behind-the-scenes documentary announced! Bryan Cranston teases hidden secrets and unused script versions."
+  },
+  {
+    title: "Friends",
+    news: "Cast reunion tour begins in New York. Fans get nostalgic with bloopers and unaired scenes from the 90s classic!"
+  },
+  {
+    title: "The Office",
+    news: "U.S. Office cast reuniting for a live reading event. Peacock releases extended cut of iconic scenes."
+  },
+  {
+    title: "Chainsaw Man",
+    news: "Reze Arc teaser drops. Denji and Pochita merchandise trending worldwide. Season 2 animation in full swing!"
+  }
+];
+const newsContainer = document.getElementById("news-content");
+
+animeNews.forEach(item => {
+  const matchedShow = shows.find(show => show.title === item.title);
+  const imageUrl = matchedShow ? matchedShow.thumbnail : "https://via.placeholder.com/60x60?text=No+Image";
+
+  const newsDiv = document.createElement("div");
+  newsDiv.className = "anime-news-card";
+  newsDiv.innerHTML = `
+    <img src="${imageUrl}" alt="${item.title}">
+    <div>
+      <strong>${item.title}</strong>
+      <p>${item.news}</p>
+    </div>
+  `;
+  newsContainer.appendChild(newsDiv);
+});     
+  function toggleLoginModal() {
+  const modal = document.getElementById("loginModal");
+  modal.style.display = modal.style.display === "block" ? "none" : "block";
+}
+
+function toggleSignupModal() {
+  const modal = document.getElementById("signupModal");
+  modal.style.display = modal.style.display === "block" ? "none" : "block";
+}
+
+function handleLogin() {
+  const username = document.getElementById("login-username").value.trim();
+  const password = document.getElementById("login-password").value.trim();
+  if (username && password) {
+    alert(`Welcome back, ${username}!`);
+    toggleLoginModal();
+  } else {
+    alert("Please enter valid credentials.");
+  }
+}
+
+function handleSignup() {
+  const username = document.getElementById("signup-username").value.trim();
+  const email = document.getElementById("signup-email").value.trim();
+  const password = document.getElementById("signup-password").value.trim();
+  if (username && email && password) {
+    alert(`Account created for ${username}!`);
+    toggleSignupModal();
+  } else {
+    alert("Please fill all fields.");
+  }
+}
+
+function showNotifications() {
+  alert("You have no new notifications.");
+}
+
+window.onclick = function(event) {
+  if (event.target.classList.contains('modal')) {
+    event.target.style.display = "nonne";
+  }
+}
+   </script>
+
+  <script>
+   function setMood(mood) {
+  let moodName = '';
+  if (mood === 'happy') {
+    moodName = 'Happy';
+  } else if (mood === 'sad') {
+    moodName = 'Sad';
+  } else if (mood === 'excited') {
+    moodName = 'Excited';
+  } else if (mood === 'romantic') {
+    moodName = 'Romantic';
+  }
+
+  showMoodRecommendations(mood);
+showNotification(`💡 Here are some ${mood} anime recommendations!`);
+  assistantReactToMood(mood); 
+  const message = `🎶 According to your mood, here are some recommendations!`;
+  showNotification(message);
+}
+
+
+    function showMoodRecommendations(mood) {
+      const recBox = document.getElementById('mood-recommendations');
+      const list = document.getElementById('recommendation-list');
+      list.innerHTML = ''; // Clear old
+
+      const data = {
+        happy: ['K-On!', 'Nichijou', 'Barakamon', 'Tamako Market'],
+        sad: ['Clannad: After Story', 'Your Lie in April', 'Anohana', 'I Want to Eat Your Pancreas'],
+        excited: ['Attack on Titan', 'Demon Slayer', 'Jujutsu Kaisen', 'My Hero Academia'],
+        romantic: ['Toradora!', 'Horimiya', 'Fruits Basket', 'Kimi ni Todoke']
+      };
+
+      if (data[mood]) {
+        data[mood].forEach(title => {
+          const li = document.createElement('li');
+          li.textContent = title;
+          list.appendChild(li);
+        });
+      }
+
+      recBox.style.display = 'block';
+    }
+  </script>
+<script>
+  function showNotification(message) {
+    const notif = document.getElementById('notification');
+    notif.textContent = message;
+    notif.classList.add('show');
+
+    // Auto-hide after 3 seconds
+    setTimeout(() => {
+      notif.classList.remove('show');
+    }, 3000);
+  }
+</script>
+<script>
+  function greetUserByTime() {
+    const hour = new Date().getHours();
+    const msgBox = document.getElementById('assistant-message');
+
+    if (hour >= 5 && hour < 12) {
+      msgBox.textContent = "☀️ Good morning, senpai!";
+    } else if (hour >= 12 && hour < 18) {
+      msgBox.textContent = "🌤️ Good afternoon, senpai!";
+    } else if (hour >= 18 && hour < 22) {
+      msgBox.textContent = "🌙 Good evening, senpai!";
+    } else {
+      msgBox.textContent = "🌌 It's late... time for one more episode?";
+    }
+  }
+
+  function assistantReactToMood(mood) {
+    const msgBox = document.getElementById('assistant-message');
+    if (mood === 'happy') {
+      msgBox.textContent = "😊 I'm so glad you're feeling happy!";
+    } else if (mood === 'sad') {
+      msgBox.textContent = "😢 I'm here if you need a hug…";
+    } else if (mood === 'excited') {
+      msgBox.textContent = "🔥 Let’s power through some epic anime!";
+    } else if (mood === 'romantic') {
+      msgBox.textContent = "💖 Love is in the air~ Want some sweet romance picks?";
+    }
+  }
+
+  function assistantGiveTip() {
+    const tips = [
+      "💡 You can rate shows by clicking the ⭐ button!",
+      "📝 Don’t forget to update your watchlist!",
+      "🔔 Get notified when new episodes air!",
+      "🎯 Use filters to find shows by genre or mood!"
+    ];
+    const randomTip = tips[Math.floor(Math.random() * tips.length)];
+    document.getElementById('assistant-message').textContent = randomTip;
+  }
+
+  window.addEventListener('load', greetUserByTime);
+</script>
+<script>
+const surprisePool = {
+  happy: ["K-On!", "Nichijou", "Barakamon"],
+  sad: ["Your Lie in April", "Clannad", "Anohana"],
+  excited: ["Attack on Titan", "Jujutsu Kaisen", "Demon Slayer"],
+  romantic: ["Toradora!", "My Love Story", "Kimi ni Todoke"],
+  default: ["Steins;Gate", "Death Note", "One Piece", "Bleach"]
+};
+
+function getDailySurprise() {
+  const lastSurprise = localStorage.getItem('lastSurpriseDate');
+  const today = new Date().toLocaleDateString();
+
+  if (lastSurprise === today) {
+    alert("🎁 You already got a surprise today! Come back tomorrow.");
+    return;
+  }
+
+  localStorage.setItem('lastSurpriseDate', today);
+
+  const mood = localStorage.getItem('userMood') || 'default';
+  const pool = surprisePool[mood] || surprisePool.default;
+  const surprise = pool[Math.floor(Math.random() * pool.length)];
+
+  document.getElementById('surprise-anime').textContent = `🎬 ${surprise}`;
+  document.getElementById('surprise-box').style.display = "block";
+}
+
+function setMood(mood) {
+  localStorage.setItem('userMood', mood);
+  assistantReactToMood(mood);
+  showMoodRecommendations(mood);
+  showNotification(`According to your mood, here are your recommendations! (${mood})`);
+}
+</script>
+<script>
+const animeTimeline = [
+  {
+    year: "1995",
+    title: "Neon Genesis Evangelion",
+     img: "https://cdn.myanimelist.net/images/anime/1314/108941.jpg",
+    trivia: "Redefined the mecha genre with psychological depth."
+  },
+  {
+    year: "2006",
+    title: "Death Note",
+    img: "https://upload.wikimedia.org/wikipedia/en/6/6f/Death_Note_Vol_1.jpg",
+    trivia: "Sparked global debates about justice and morality."
+  },
+  {
+    year: "2013",
+    title: "Attack on Titan",
+    img:"https://cdn.myanimelist.net/images/anime/10/47347.jpg" ,
+    trivia: "Brought anime back into the global spotlight with massive hype."
+  },
+ {
+  year: "2019",
+  title: "Demon Slayer",
+  img: "https://cdn.myanimelist.net/images/anime/1286/99889.jpg",
+  trivia: "Revolutionized modern shounen with stunning animation and emotional storytelling."
+},
+
+  {
+    year: "2021",
+    title: "Jujutsu Kaisen",
+    img:"https://cdn.myanimelist.net/images/anime/1171/109222.jpg",
+    trivia: "Won Anime of the Year and revived shounen battles in style."
+  }
+];
+
+function renderTimeline() {
+  const container = document.querySelector('.timeline-container');
+  animeTimeline.forEach(anime => {
+    const item = document.createElement('div');
+    item.classList.add('timeline-item');
+    item.innerHTML = `
+      <div class="timeline-year">${anime.year}</div>
+      <img src="${anime.img}" alt="${anime.title}">
+      <h3>${anime.title}</h3>
+      <p class="trivia">${anime.trivia}</p>
+    `;
+    container.appendChild(item);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', renderTimeline);
+</script>
+<script>
+// Admin Panel Toggle
+const adminBtn = document.getElementById('admin-toggle-btn');
+  const adminPanel = document.getElementById('admin-panel');
+
+  adminBtn.addEventListener('click', () => {
+    if (adminPanel.style.right === '0px') {
+      adminPanel.style.right = '-400px';
+    } else {
+      adminPanel.style.right = '0px';
+    }
+  });
+
+// Extract unique users from discussions
+const uniqueUsers = [...new Set(animeDiscussions.map(d => d.author))];
+
+const userList = document.getElementById("admin-users-list");
+uniqueUsers.forEach(user => {
+  const li = document.createElement("li");
+  li.innerHTML = `<strong>@${user}</strong> <button onclick="alert('Blocked @${user}')">🚫 Block</button>`;
+  userList.appendChild(li);
+});
+
+// Display comments with delete option
+const commentList = document.getElementById("admin-comments-list");
+animeDiscussions.forEach(disc => {
+  const li = document.createElement("li");
+  li.innerHTML = `<strong>${disc.author}</strong>: "${disc.repliesText.slice(0, 50)}..." 
+    <button onclick="this.parentElement.remove()">🗑 Delete</button>`;
+  commentList.appendChild(li);
+});
+
+// Simulate Club Stats
+const clubs = JSON.parse(localStorage.getItem("clubsData")) || ["Attack on Titan Fans", "Naruto Lovers", "One Piece Guild"];
+const totalMembers = JSON.parse(localStorage.getItem("joinedClubs"))?.length || 7;
+
+document.getElementById("total-clubs").textContent = clubs.length;
+document.getElementById("total-members").textContent = totalMembers;
+
+// Clubs Toggle
+const clubsBtn = document.getElementById("clubs-toggle-btn");
+const clubsSection = document.getElementById("clubs-section");
+
+clubsBtn.addEventListener("click", () => {
+  clubsSection.style.display = clubsSection.style.display === "none" ? "block" : "none";
+});
+function createClub() {
+  const input = document.getElementById("new-club-name");
+  const clubName = input.value.trim();
+  if (clubName) {
+    const yourClubsList = document.getElementById("your-clubs");
+    const li = document.createElement("li");
+    li.textContent = `🆕 ${clubName}`;
+    yourClubsList.appendChild(li);
+    input.value = "";
+    alert(`Club "${clubName}" created!`);
+  }
+}
+
+function joinClub(clubName) {
+  const yourClubsList = document.getElementById("your-clubs");
+  const alreadyJoined = Array.from(yourClubsList.children).some(li => li.textContent.includes(clubName));
+  if (!alreadyJoined) {
+    const li = document.createElement("li");
+    li.textContent = `✅ ${clubName}`;
+    yourClubsList.appendChild(li);
+    alert(`Joined club: ${clubName}`);
+  } else {
+    alert(`You're already in "${clubName}"!`);
+  }
+}
+
+
+</script>
+
+
+</body>
+</html>
